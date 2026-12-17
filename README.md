@@ -2,13 +2,13 @@
 
 App Relay prenáša okná vybranej aplikácie Windows alebo celý hlavný monitor na druhý počítač. Jeden klient aplikáciu ovláda a ďalší ju môžu sledovať. Po odpojení ovládajúceho klienta prevezme ovládanie najdlhšie pripojený pozorovateľ.
 
-**Testovacia verzia 0.2.1 pre Windows x64** obsahuje .NET 10. Pri kritických upozorneniach zachovaj pôvodný spôsob monitorovania. Prenos alarmov ešte vyžaduje prevádzkové overenie.
+**Testovacia verzia 0.2.2 pre Windows x64** obsahuje .NET 10. Pri kritických upozorneniach zachovaj pôvodný spôsob monitorovania. Prenos alarmov ešte vyžaduje prevádzkové overenie.
 
-## Inštalácia a prechod na 0.2.1
+## Inštalácia a prechod na 0.2.2
 
-Ak už máš verziu 0.1.0 alebo 0.2.0, ukonči prácu vo vzdialenej aplikácii a ulož údaje. V správe servera vyber **Aktualizácie** a potvrď inštaláciu. Počkaj na reštart služby. V klientovi tiež vyber **Aktualizácie** a potvrď inštaláciu. Server sa aktualizuje v Program Files. Pri ďalšom spustení správy použi nainštalovaný súbor `%ProgramFiles%\AppRelay\AppRelay.exe`. Aktualizácia môže dočasne prerušiť spojenie.
+Ak už máš staršiu verziu, ukonči prácu vo vzdialenej aplikácii a ulož údaje. V správe servera vyber **Aktualizácie** a potvrď inštaláciu. Počkaj na reštart služby. V klientovi tiež vyber **Aktualizácie** a potvrď inštaláciu. Server sa aktualizuje v Program Files. Pri ďalšom spustení správy použi nainštalovaný súbor `%ProgramFiles%\AppRelay\AppRelay.exe`. Aktualizácia môže dočasne prerušiť spojenie.
 
-Pri prvej inštalácii stiahni [server](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelay.exe), [klienta](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelayClient.exe) alebo [celý balík ZIP](https://github.com/enthilza/App-Relay/releases/download/v0.2.1/AppRelay-0.2.1.zip).
+Pri prvej inštalácii stiahni [server](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelay.exe), [klienta](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelayClient.exe) alebo [celý balík ZIP](https://github.com/enthilza/App-Relay/releases/download/v0.2.2/AppRelay-0.2.2.zip).
 
 ## Prvé spustenie
 
@@ -27,6 +27,10 @@ Pri prvej inštalácii stiahni [server](https://github.com/enthilza/App-Relay/re
 Po prijatí prvého úplného obrazu prevezme ovládanie klient Computer. Klienti bežnej aplikácie (napríklad Winmag) môžu ďalej sledovať jej okná a počúvať zvuk. Ovládanie má vždy len jeden klient. Po odpojení posledného klienta Computer sa ovládanie vráti klientovi aplikácie. Miestny používateľ môže presunúť oznam potiahnutím za text alebo vybrať **Ukončiť zdieľanie**. Otvorené programy zostanú spustené.
 
 Prenáša sa len hlavný monitor aktívnej odomknutej relácie vrátane panela úloh. Computer neprihlasuje používateľa a neumožňuje ovládať uzamknutú obrazovku ani zabezpečenú plochu UAC.
+
+## Ako pridať aplikáciu existujúcemu klientovi
+
+Na serveri ulož povolenú aplikáciu. V karte **Klienti** vyber klienta podľa ID, zaškrtni aplikáciu v zozname **Povolené aplikácie** a zvoľ **Uložiť**. Na klientovi vyber **Obnoviť zoznam**. Kľúč aj JSON zostávajú v platnosti. Pri návrate z oznamovacej oblasti klient obnoví zoznam aj automaticky.
 
 ## Prevádzka a súkromie
 
