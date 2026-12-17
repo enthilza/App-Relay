@@ -1,24 +1,32 @@
 # App Relay
 
-App Relay prenáša okná vybranej aplikácie Windows na druhý počítač. Jeden klient aplikáciu ovláda a ďalší ju môžu sledovať. Po odpojení ovládajúceho klienta prevezme ovládanie najdlhšie pripojený pozorovateľ.
+App Relay prenáša okná vybranej aplikácie Windows alebo celý hlavný monitor na druhý počítač. Jeden klient aplikáciu ovláda a ďalší ju môžu sledovať. Po odpojení ovládajúceho klienta prevezme ovládanie najdlhšie pripojený pozorovateľ.
 
-**Testovacia verzia 0.1.0 pre Windows x64** obsahuje .NET 10. Živý prenos obrazu a zvuku medzi dvoma počítačmi ešte čaká na prevádzkové overenie. Pri kritických upozorneniach zachovaj pôvodný spôsob monitorovania.
+**Testovacia verzia 0.2.1 pre Windows x64** obsahuje .NET 10. Pri kritických upozorneniach zachovaj pôvodný spôsob monitorovania. Prenos alarmov ešte vyžaduje prevádzkové overenie.
 
-## Stiahnutie
+## Inštalácia a prechod na 0.2.1
 
-| Súbor | Určenie |
-| --- | --- |
-| [AppRelay.exe](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelay.exe) | Server a konfigurácia na počítači, kde beží aplikácia |
-| [AppRelayClient.exe](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelayClient.exe) | Klient na počítači, z ktorého sa pripájaš |
-| [AppRelay-0.1.0.zip](https://github.com/enthilza/App-Relay/releases/download/v0.1.0/AppRelay-0.1.0.zip) | Obe aplikácie, návod a licenčné informácie |
+Ak už máš verziu 0.1.0 alebo 0.2.0, ukonči prácu vo vzdialenej aplikácii a ulož údaje. V správe servera vyber **Aktualizácie** a potvrď inštaláciu. Počkaj na reštart služby. V klientovi tiež vyber **Aktualizácie** a potvrď inštaláciu. Server sa aktualizuje v Program Files. Pri ďalšom spustení správy použi nainštalovaný súbor `%ProgramFiles%\AppRelay\AppRelay.exe`. Aktualizácia môže dočasne prerušiť spojenie.
+
+Pri prvej inštalácii stiahni [server](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelay.exe), [klienta](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelayClient.exe) alebo [celý balík ZIP](https://github.com/enthilza/App-Relay/releases/download/v0.2.1/AppRelay-0.2.1.zip).
 
 ## Prvé spustenie
 
 1. Na serveri spusti `AppRelay.exe`, potvrď UAC a vyber **Nainštalovať službu**. Služba AppRelay Agent beží ako LocalSystem. Inštalácia pridá pravidlo firewallu pre TCP 41588. Prístup obmedz na dôveryhodnú LAN alebo VPN.
 2. V karte **Certifikát a kľúče** ulož zálohu PFX chránenú heslom mimo servera. Záloha patrí správcovi.
-3. V karte **Aplikácie** vyber EXE, nastav identifikátor a používateľa relácie. Používateľ musí byť prihlásený a relácia odomknutá. V jednej relácii môže byť spustená jedna publikovaná inštancia.
+3. V karte **Aplikácie** vyber EXE, nastav identifikátor a používateľa relácie. Použi celý názov účtu v tvare `POČÍTAČ\meno` alebo `DOMÉNA\meno`. Používateľ musí byť prihlásený a relácia odomknutá. V jednej relácii môže byť spustená jedna bežná publikovaná aplikácia.
 4. V karte **Klienti** vytvor klienta, povoľ mu aplikácie a zadaj dostupnú adresu servera. Po uložení exportuj JSON. Pre každý počítač vytvor samostatného klienta.
 5. Exportovaný JSON prenes dôvernou cestou do zapisovateľného priečinka vedľa `AppRelayClient.exe`. Spusť klienta a vyber **Otvoriť**. Zaškrtnutím jednej aplikácie nastavíš jej otvorenie pri ďalšom spustení klienta.
+
+## Computer – celá pracovná plocha
+
+1. Na serveri vyber **Aplikácie → Nová položka → Computer · celá pracovná plocha**. Ponechaj názov Computer a nastav používateľa prihlásenej relácie, napríklad `DOMENA\meno`. Hviezdička `*` povoľuje ľubovoľného aktívneho používateľa a uprednostní konzolu. Na zdieľanom serveri odporúčame konkrétne konto. Ulož položku. **Otestovať** len overí dostupnosť relácie.
+2. V karte **Klienti** povoľ Computer iba dôveryhodnému klientovi, potvrď oprávnenie a ulož zmenu. Tento klient uvidí aj ostatné otvorené aplikácie a bude môcť používať textovú schránku. Pri zapnutom zvuku počuje celý predvolený zvukový výstup relácie.
+3. Na klientovi vyber **Obnoviť zoznam → Computer → Otvoriť**. Existujúci klient s platným kľúčom nepotrebuje nový JSON. Používateľa Windows určuje server.
+
+Po prijatí prvého úplného obrazu prevezme ovládanie klient Computer. Klienti bežnej aplikácie (napríklad Winmag) môžu ďalej sledovať jej okná a počúvať zvuk. Ovládanie má vždy len jeden klient. Po odpojení posledného klienta Computer sa ovládanie vráti klientovi aplikácie. Miestny používateľ môže presunúť oznam potiahnutím za text alebo vybrať **Ukončiť zdieľanie**. Otvorené programy zostanú spustené.
+
+Prenáša sa len hlavný monitor aktívnej odomknutej relácie vrátane panela úloh. Computer neprihlasuje používateľa a neumožňuje ovládať uzamknutú obrazovku ani zabezpečenú plochu UAC.
 
 ## Prevádzka a súkromie
 
@@ -34,3 +42,4 @@ Prvú verziu nainštaluj ručne. Ďalšie vydania kontroluje aplikácia pri šta
 Server používa `update.json` a `update.sig`, klient používa `update-client.json` a `update-client.sig`. Tieto súbory sťahuje aplikácia automaticky. Nekopíruj ich medzi klientské konfigurácie.
 
 Aplikácia overuje podpis manifestu RSA-3072 a následne názov, architektúru, dĺžku, SHA-256 a verziu súboru. Samotné EXE nemajú podpis Authenticode, preto môže Windows zobraziť neznámeho vydavateľa.
+
