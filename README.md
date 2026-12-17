@@ -2,13 +2,13 @@
 
 App Relay prenáša okná vybranej aplikácie Windows alebo celý hlavný monitor na druhý počítač. Jeden klient aplikáciu ovláda a ďalší ju môžu sledovať. Po odpojení ovládajúceho klienta prevezme ovládanie najdlhšie pripojený pozorovateľ.
 
-**Testovacia verzia 0.2.3 pre Windows x64** obsahuje .NET 10. Pri kritických upozorneniach zachovaj pôvodný spôsob monitorovania. Prenos alarmov ešte vyžaduje prevádzkové overenie.
+**Testovacia verzia 0.2.4 pre Windows x64** obsahuje .NET 10. Pri kritických upozorneniach zachovaj pôvodný spôsob monitorovania. Prenos alarmov ešte vyžaduje prevádzkové overenie.
 
-## Inštalácia a prechod na 0.2.3
+## Inštalácia a prechod na 0.2.4
 
 Ak už máš staršiu verziu, ukonči prácu vo vzdialenej aplikácii a ulož údaje. V správe servera vyber **Aktualizácie** a potvrď inštaláciu. Počkaj na reštart služby. V klientovi tiež vyber **Aktualizácie** a potvrď inštaláciu. Server sa aktualizuje v Program Files. Pri ďalšom spustení správy použi nainštalovaný súbor `%ProgramFiles%\AppRelay\AppRelay.exe`. Aktualizácia môže dočasne prerušiť spojenie.
 
-Pri prvej inštalácii stiahni [server](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelay.exe), [klienta](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelayClient.exe) alebo [celý balík ZIP](https://github.com/enthilza/App-Relay/releases/download/v0.2.3/AppRelay-0.2.3.zip).
+Pri prvej inštalácii stiahni [server](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelay.exe), [klienta](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelayClient.exe) alebo [celý balík ZIP](https://github.com/enthilza/App-Relay/releases/download/v0.2.4/AppRelay-0.2.4.zip).
 
 ## Prvé spustenie
 
@@ -30,11 +30,11 @@ Prenáša sa len hlavný monitor aktívnej odomknutej relácie vrátane panela �
 
 ## Ako pridať aplikáciu existujúcemu klientovi
 
-Na serveri ulož povolenú aplikáciu. V karte **Klienti** vyber klienta podľa ID, zaškrtni aplikáciu v zozname **Povolené aplikácie** a zvoľ **Uložiť**. Na klientovi vyber **Obnoviť zoznam**. Kľúč aj JSON zostávajú v platnosti. Pri návrate z oznamovacej oblasti klient obnoví zoznam aj automaticky.
+Na serveri ulož povolenú aplikáciu. V karte **Klienti** vyber klienta podľa ID, zaškrtni aplikáciu v zozname **Povolené aplikácie** a zvoľ **Uložiť**. Na klientovi vyber **Obnoviť zoznam**. Kľúč aj JSON zostávajú v platnosti. Zoznam obnoví aj dvojklik na ikonu AppRelay pri hodinách.
 
 ## Viac otvorených aplikácií
 
-Po otvorení prvej aplikácie dvakrát klikni na ikonu AppRelay pri hodinách. Vyber ďalšiu povolenú aplikáciu a klikni na **Otvoriť**. Obe okná môžu zostať otvorené. Pri prepnutí klikni do okna aplikácie, v ktorej chceš písať. Automaticky sa pri štarte naďalej otvorí len jedna zvolená aplikácia.
+Zoznam aplikácií zostane po otvorení vzdialeného okna naďalej otvorený. Nájdeš ho aj na paneli úloh. Vyber ďalšiu povolenú aplikáciu a klikni na **Otvoriť**. Obe okná môžu zostať otvorené. Pri prepnutí klikni do okna aplikácie, v ktorej chceš písať. Automaticky sa pri štarte naďalej otvorí len jedna zvolená aplikácia.
 
 V jednej relácii ovláda bežné aplikácie jeden klient podľa ID a adresy pripojenia. Ďalší klienti môžu sledovať svoje povolené zdieľané aplikácie. Po odpojení ovládajúceho klienta zo všetkých bežných aplikácií prevezme ovládanie najdlhšie pripojený pozorovateľ v rozsahu svojich pripojení. Computer dočasne preberie ovládanie celej relácie.
 
