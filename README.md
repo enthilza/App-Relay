@@ -2,19 +2,19 @@
 
 App Relay prenáša okná vybranej aplikácie Windows alebo celý hlavný monitor na druhý počítač. Jeden klient aplikáciu ovláda a ďalší ju môžu sledovať. Po odpojení ovládajúceho klienta prevezme ovládanie najdlhšie pripojený pozorovateľ.
 
-**Testovacia verzia 0.2.2 pre Windows x64** obsahuje .NET 10. Pri kritických upozorneniach zachovaj pôvodný spôsob monitorovania. Prenos alarmov ešte vyžaduje prevádzkové overenie.
+**Testovacia verzia 0.2.3 pre Windows x64** obsahuje .NET 10. Pri kritických upozorneniach zachovaj pôvodný spôsob monitorovania. Prenos alarmov ešte vyžaduje prevádzkové overenie.
 
-## Inštalácia a prechod na 0.2.2
+## Inštalácia a prechod na 0.2.3
 
 Ak už máš staršiu verziu, ukonči prácu vo vzdialenej aplikácii a ulož údaje. V správe servera vyber **Aktualizácie** a potvrď inštaláciu. Počkaj na reštart služby. V klientovi tiež vyber **Aktualizácie** a potvrď inštaláciu. Server sa aktualizuje v Program Files. Pri ďalšom spustení správy použi nainštalovaný súbor `%ProgramFiles%\AppRelay\AppRelay.exe`. Aktualizácia môže dočasne prerušiť spojenie.
 
-Pri prvej inštalácii stiahni [server](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelay.exe), [klienta](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelayClient.exe) alebo [celý balík ZIP](https://github.com/enthilza/App-Relay/releases/download/v0.2.2/AppRelay-0.2.2.zip).
+Pri prvej inštalácii stiahni [server](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelay.exe), [klienta](https://github.com/enthilza/App-Relay/releases/latest/download/AppRelayClient.exe) alebo [celý balík ZIP](https://github.com/enthilza/App-Relay/releases/download/v0.2.3/AppRelay-0.2.3.zip).
 
 ## Prvé spustenie
 
 1. Na serveri spusti `AppRelay.exe`, potvrď UAC a vyber **Nainštalovať službu**. Služba AppRelay Agent beží ako LocalSystem. Inštalácia pridá pravidlo firewallu pre TCP 41588. Prístup obmedz na dôveryhodnú LAN alebo VPN.
 2. V karte **Certifikát a kľúče** ulož zálohu PFX chránenú heslom mimo servera. Záloha patrí správcovi.
-3. V karte **Aplikácie** vyber EXE, nastav identifikátor a používateľa relácie. Použi celý názov účtu v tvare `POČÍTAČ\meno` alebo `DOMÉNA\meno`. Používateľ musí byť prihlásený a relácia odomknutá. V jednej relácii môže byť spustená jedna bežná publikovaná aplikácia.
+3. V karte **Aplikácie** vyber EXE, nastav identifikátor a používateľa relácie. Použi celý názov účtu v tvare `POČÍTAČ\meno` alebo `DOMÉNA\meno`. Používateľ musí byť prihlásený a relácia odomknutá. Jeden klient môže v jednej relácii ovládať viacero povolených aplikácií.
 4. V karte **Klienti** vytvor klienta, povoľ mu aplikácie a zadaj dostupnú adresu servera. Po uložení exportuj JSON. Pre každý počítač vytvor samostatného klienta.
 5. Exportovaný JSON prenes dôvernou cestou do zapisovateľného priečinka vedľa `AppRelayClient.exe`. Spusť klienta a vyber **Otvoriť**. Zaškrtnutím jednej aplikácie nastavíš jej otvorenie pri ďalšom spustení klienta.
 
@@ -31,6 +31,12 @@ Prenáša sa len hlavný monitor aktívnej odomknutej relácie vrátane panela �
 ## Ako pridať aplikáciu existujúcemu klientovi
 
 Na serveri ulož povolenú aplikáciu. V karte **Klienti** vyber klienta podľa ID, zaškrtni aplikáciu v zozname **Povolené aplikácie** a zvoľ **Uložiť**. Na klientovi vyber **Obnoviť zoznam**. Kľúč aj JSON zostávajú v platnosti. Pri návrate z oznamovacej oblasti klient obnoví zoznam aj automaticky.
+
+## Viac otvorených aplikácií
+
+Po otvorení prvej aplikácie dvakrát klikni na ikonu AppRelay pri hodinách. Vyber ďalšiu povolenú aplikáciu a klikni na **Otvoriť**. Obe okná môžu zostať otvorené. Pri prepnutí klikni do okna aplikácie, v ktorej chceš písať. Automaticky sa pri štarte naďalej otvorí len jedna zvolená aplikácia.
+
+V jednej relácii ovláda bežné aplikácie jeden klient podľa ID a adresy pripojenia. Ďalší klienti môžu sledovať svoje povolené zdieľané aplikácie. Po odpojení ovládajúceho klienta zo všetkých bežných aplikácií prevezme ovládanie najdlhšie pripojený pozorovateľ v rozsahu svojich pripojení. Computer dočasne preberie ovládanie celej relácie.
 
 ## Prevádzka a súkromie
 
